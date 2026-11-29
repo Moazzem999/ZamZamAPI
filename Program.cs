@@ -59,6 +59,7 @@ builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<IUserRoleMappingRepository, UserRoleMappingRepository>();
 builder.Services.AddScoped<ISecurityManuRepository, SecurityManuRepository>();
 builder.Services.AddScoped<ISecurityRolePermissionRepository, SecurityRolePermissionRepository>();
+builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
 
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<IUsersService, UsersService>();
@@ -79,6 +80,7 @@ builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IUserRoleMappingService, UserRoleMappingService>();
 builder.Services.AddScoped<ISecurityManuService, SecurityManuService>();
 builder.Services.AddScoped<ISecurityRolePermissionService, SecurityRolePermissionService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
