@@ -282,14 +282,14 @@ namespace ZamZamAPI.Repositories
 
         private static string? ValidatePoster(IFormFile poster)
         {
-            const int maxFileSize = 300 * 1024; // 300 KB
+            const int maxFileSize = 500 * 1024; // 500 KB
             string[] allowedFileTypes = [".jpg", ".jpeg", ".png"];
 
             var fileType = Path.GetExtension(poster.FileName).ToLower();
 
             if (poster.Length > maxFileSize)
             {
-                return "Image size must be less than 300 KB.";
+                return "Image size must be less than 500 KB.";
             }
 
             if (string.IsNullOrEmpty(fileType) || !allowedFileTypes.Contains(fileType))
