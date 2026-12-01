@@ -24,5 +24,8 @@ namespace ZamZamAPI.Entities.Context
         public DbSet<ProductCategoryEntity> ProductCategories { get; set; }
         public DbSet<ProductEntity> Products { get; set; }
         public DbSet<ContactInquiryEntity> ContactInquiries { get; set; }
+        public DbSet<JobPostEntity> JobPosts { get; set; }
+        public DbSet<JobResponsibilityEntity> JobResponsibilities { get; set; }
+        public DbSet<JobQualificationEntity> JobQualifications { get; set; }
     }
 }
