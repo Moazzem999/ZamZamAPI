@@ -1,4 +1,4 @@
-﻿using ZamZamAPI.Dtos.Common;
+using ZamZamAPI.Dtos.Common;
 using ZamZamAPI.Shared.Infrastructure;
 
 namespace ZamZamAPI.Repositories.Interfaces
