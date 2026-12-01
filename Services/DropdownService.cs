@@ -23,5 +23,15 @@ namespace ZamZamAPI.Services
         {
             return await dropdownRepository.GetAllServiceCategory();
         }
+
+        public async Task<Result<List<DropdownDto>>> GetAllDepartment()
+        {
+            return await dropdownRepository.GetAllDepartment();
+        }
+
+        public async Task<Result<List<DropdownDto>>> GetAllEmploymentType()
+        {
+            return await dropdownRepository.GetAllEmploymentType();
+        }
     }
 }

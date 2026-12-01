@@ -8,5 +8,7 @@ namespace ZamZamAPI.Services.Interfaces
         Task<Result<List<DropdownDto>>> GetAllMaritalStatus();
         Task<Result<List<DropdownDto>>> GetAllReligion();
         Task<Result<List<DropdownDto>>> GetAllServiceCategory();
+        Task<Result<List<DropdownDto>>> GetAllDepartment();
+        Task<Result<List<DropdownDto>>> GetAllEmploymentType();
     }
 }

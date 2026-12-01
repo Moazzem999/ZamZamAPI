@@ -31,5 +31,19 @@ namespace ZamZamAPI.Controllers
             var result = await dropdownService.GetAllServiceCategory();
             return Ok(result);
         }
+
+        [HttpGet("GetAllDepartment")]
+        public async Task<IActionResult> GetAllDepartment()
+        {
+            var result = await dropdownService.GetAllDepartment();
+            return Ok(result);
+        }
+
+        [HttpGet("GetAllEmploymentType")]
+        public async Task<IActionResult> GetAllEmploymentType()
+        {
+            var result = await dropdownService.GetAllEmploymentType();
+            return Ok(result);
+        }
     }
 }
