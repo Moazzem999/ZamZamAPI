@@ -34,5 +34,6 @@ namespace ZamZamAPI.Entities
         // Navigation Properties
         public ICollection<JobResponsibilityEntity> JobResponsibilities { get; set; } = new List<JobResponsibilityEntity>();
         public ICollection<JobQualificationEntity> JobQualifications { get; set; } = new List<JobQualificationEntity>();
+        public ICollection<JobApplicantEntity> JobApplicants { get; set; } = new List<JobApplicantEntity>();
     }
 }

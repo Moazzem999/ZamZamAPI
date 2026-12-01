@@ -326,6 +326,70 @@ namespace ZamZamAPI.Migrations
                     b.ToTable("EmployeeTasks");
                 });
 
+            modelBuilder.Entity("ZamZamAPI.Entities.JobApplicantEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal?>("ExpectedSalary")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<long>("JobPostId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("PortfolioLinkedInUrl")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("ResumePath")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("UpdatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("YearsOfExperience")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("JobPostId");
+
+                    b.ToTable("JobApplicants");
+                });
+
             modelBuilder.Entity("ZamZamAPI.Entities.JobPostEntity", b =>
                 {
                     b.Property<long>("Id")
@@ -1105,6 +1169,17 @@ namespace ZamZamAPI.Migrations
                     b.Navigation("Employee");
                 });
 
+            modelBuilder.Entity("ZamZamAPI.Entities.JobApplicantEntity", b =>
+                {
+                    b.HasOne("ZamZamAPI.Entities.JobPostEntity", "JobPost")
+                        .WithMany("JobApplicants")
+                        .HasForeignKey("JobPostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("JobPost");
+                });
+
             modelBuilder.Entity("ZamZamAPI.Entities.JobQualificationEntity", b =>
                 {
                     b.HasOne("ZamZamAPI.Entities.JobPostEntity", "JobPost")
@@ -1236,6 +1311,8 @@ namespace ZamZamAPI.Migrations
 
             modelBuilder.Entity("ZamZamAPI.Entities.JobPostEntity", b =>
                 {
+                    b.Navigation("JobApplicants");
+
                     b.Navigation("JobQualifications");
 
                     b.Navigation("JobResponsibilities");

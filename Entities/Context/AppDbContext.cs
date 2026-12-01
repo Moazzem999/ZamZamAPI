@@ -27,5 +27,6 @@ namespace ZamZamAPI.Entities.Context
         public DbSet<JobPostEntity> JobPosts { get; set; }
         public DbSet<JobResponsibilityEntity> JobResponsibilities { get; set; }
         public DbSet<JobQualificationEntity> JobQualifications { get; set; }
+        public DbSet<JobApplicantEntity> JobApplicants { get; set; }
     }
 }
