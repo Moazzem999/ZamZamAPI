@@ -155,6 +155,11 @@ namespace ZamZamAPI.Repositories
                 return "Expected salary cannot be negative.";
             }
 
+            if (dto.Resume == null || dto.Resume.Length <= 0)
+            {
+                return "Resume is required.";
+            }
+
             return null;
         }
 
